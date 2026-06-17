@@ -1,0 +1,19 @@
+
+services:
+  # Наш первый сервис: Веб-сайт
+  web_server:
+    image: vellmys/jjacky-web:v1
+    container_name: compose_web
+    ports:
+      - "8080:80"
+    restart: always
+
+  # Наш второй сервис: База данных PostgreSQL (для примера)
+  database:
+    image: postgres:15
+    container_name: compose_db
+    environment:
+      POSTGRES_USER: jjacky_admin
+      POSTGRES_PASSWORD: super_secret_password
+      POSTGRES_DB: automation_logs
+    restart: always
